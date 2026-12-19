@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Путь Камня — Юлиана · камни, талисманы, женские круги</title>
+<meta name="description" content="Юлиана — исследователь мира природы, проводник в пути познания себя. Мастер-классы, талисманы-помощники, женские круги в мастерской «Путь Камня».">
+<meta name="theme-color" content="#0b100e">
+<meta property="og:title" content="Путь Камня — Юлиана">
+<meta property="og:description" content="Камни, талисманы и тёплые круги. 26 декабря — женский круг ✨">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&family=Prata&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<style>
+:root{
+  --bg:#0b100e; --bg2:#121a16;
+  --ink:#eae5d9; --muted:#a9a795;
+  --moss:#7fae8b; --amber:#e8b86d; --amber2:#d99a4e;
+  --amethyst:#b48ce0; --rose:#e8a7b0;
+  --line:rgba(234,229,217,.13);
+  --card:rgba(255,255,255,.028);
+  --r:22px;
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 15.5px/1.65 "Manrope",system-ui,sans-serif;
+  overflow-x:hidden;
+}
+::selection{background:rgba(232,184,109,.35)}
+a{color:var(--amber)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px dashed var(--amber);outline-offset:3px;border-radius:6px}
+
+/* ── фон: канвас-светлячки, туман, зерно ─────────────────── */
+#fireflies{position:fixed;inset:0;z-index:0;pointer-events:none}
+.fog{position:fixed;inset:-20% -30%;z-index:0;pointer-events:none;will-change:transform}
+.fog-a{background:radial-gradient(42% 34% at 22% 28%,rgba(127,174,139,.10),transparent 70%),
+        radial-gradient(38% 30% at 82% 62%,rgba(180,140,224,.07),transparent 70%)}
+.fog-b{background:radial-gradient(50% 36% at 70% 18%,rgba(232,184,109,.055),transparent 70%),
+        radial-gradient(44% 40% at 18% 82%,rgba(127,174,139,.07),transparent 70%)}
+.grain{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.6'/%3E%3C/svg%3E")}
+
+/* ── тропа-прогресс слева ────────────────────────────────── */
+.rail{position:fixed;left:9px;top:16vh;height:68vh;width:14px;z-index:40}
+.rail-line{position:absolute;left:6px;top:0;bottom:0;width:2px;background:rgba(234,229,217,.10);border-radius:2px;overflow:hidden}
+.rail-line i{position:absolute;inset:0;background:linear-gradient(var(--moss),var(--amber));transform-origin:top;transform:scaleY(0)}
+.rail-dot{position:absolute;left:0;width:14px;height:14px;border-radius:50%;
+  border:2px solid rgba(234,229,217,.28);background:var(--bg);transition:.35s;padding:0}
+.rail-dot.on{border-color:var(--amber);background:var(--amber);box-shadow:0 0 12px rgba(232,184,109,.6)}
+@media(min-width:760px){.rail{left:calc(50% - 330px)}}
+
+/* ── шапка ───────────────────────────────────────────────── */
+.top{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;justify-content:space-between;align-items:center;
+  padding:calc(8px + env(safe-area-inset-top)) 16px 14px;
+  background:linear-gradient(rgba(11,16,14,.88),rgba(11,16,14,0))}
+.brand{font-family:"Prata",serif;font-size:15px;color:var(--ink);text-decoration:none;letter-spacing:.02em}
+.tg-mini{display:grid;place-items:center;width:38px;height:38px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(18,26,22,.6);color:var(--amber)}
+.tg-mini svg{width:17px;height:17px}
+
+/* ── каркас ──────────────────────────────────────────────── */
+main{position:relative;z-index:2;max-width:560px;margin:0 auto;padding:0 22px 0 30px}
+section,footer{scroll-margin-top:72px}
+.panel{padding:74px 0}
+.kicker{font-size:11.5px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--moss);margin-bottom:14px}
+h1,h2,h3{font-family:"Prata",serif;font-weight:400;line-height:1.18}
+h1{font-size:clamp(46px,14vw,66px)}
+h2{font-size:clamp(27px,8vw,34px);margin-bottom:16px}
+h3{font-size:21px}
+.lead{color:var(--muted);font-size:16px}
+.divider{text-align:center;color:rgba(234,229,217,.28);letter-spacing:1.2em;font-size:12px;padding-left:1.2em}
+
+.js .reveal{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0s)}
+.js .reveal.in{opacity:1;transform:none}
+
+/* ── кнопки ──────────────────────────────────────────────── */
+.btn{display:flex;align-items:center;justify-content:center;gap:9px;padding:15px 22px;border-radius:999px;
+  font-weight:800;font-size:15px;text-decoration:none;transition:transform .15s,box-shadow .3s;user-select:none}
+.btn:active{transform:scale(.965)}
+.btn svg{width:17px;height:17px;flex:none}
+.btn-amber{background:linear-gradient(135deg,#f2c886,var(--amber2));color:#2a1c08;box-shadow:0 10px 32px rgba(232,184,109,.22)}
+.btn-ghost{border:1px solid rgba(234,229,217,.22);color:var(--ink);background:rgba(255,255,255,.03)}
+.btn-block{width:100%}
+
+/* ── герой ───────────────────────────────────────────────── */
+.hero{min-height:100svh;display:flex;flex-direction:column;justify-content:center;position:relative;padding:96px 0 60px;perspective:800px}
+.hero .badge{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;font-size:12px;font-weight:700;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--moss);border:1px solid rgba(127,174,139,.3);
+  padding:7px 14px;border-radius:999px;margin-bottom:22px;background:rgba(127,174,139,.06)}
+.hero h1 em{font-style:normal;color:var(--amber)}
+.hero .lead{margin:20px 0 26px;max-width:34ch}
+.hero .lead b{color:var(--ink);font-weight:700}
+.crystals{position:absolute;inset:0;pointer-events:none;transition:transform .5s ease-out;transform-style:preserve-3d}
+.crystal{position:absolute;pointer-events:auto;filter:drop-shadow(0 14px 30px rgba(0,0,0,.5));animation:bob 6s ease-in-out infinite}
+.crystal svg{display:block}
+.cr1{top:9%;right:-4px;animation-delay:0s}
+.cr2{top:44%;left:-14px;animation-delay:-2.2s}
+.cr3{bottom:16%;right:8%;animation-delay:-4.1s}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-14px) rotate(3deg)}}
+
+.event-chip{display:flex;align-items:center;gap:11px;align-self:flex-start;text-decoration:none;color:var(--ink);
+  border:1px solid rgba(232,184,109,.45);background:linear-gradient(135deg,rgba(232,184,109,.14),rgba(180,140,224,.08));
+  padding:12px 18px;border-radius:999px;font-weight:700;font-size:14px;margin-bottom:26px;
+  box-shadow:0 0 0 0 rgba(232,184,109,.35);animation:chipPulse 2.6s infinite}
+.event-chip svg{width:15px;height:15px;color:var(--amber);animation:nudge 1.6s infinite}
+.pulse{width:9px;height:9px;border-radius:50%;background:var(--amber);box-shadow:0 0 10px var(--amber);flex:none;animation:blink 1.6s infinite}
+@keyframes chipPulse{0%{box-shadow:0 0 0 0 rgba(232,184,109,.30)}70%{box-shadow:0 0 0 14px rgba(232,184,109,0)}100%{box-shadow:0 0 0 0 rgba(232,184,109,0)}}
+@keyframes blink{50%{opacity:.45}}
+@keyframes nudge{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
+.hero-ctas{display:flex;flex-direction:column;gap:11px;max-width:340px}
+.scroll-hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);color:var(--muted);font-size:11px;
+  letter-spacing:.2em;text-transform:uppercase;text-decoration:none;display:flex;flex-direction:column;align-items:center;gap:5px}
+.scroll-hint span{animation:nudge 1.8s infinite;display:block}
+
+/* ── карточки / факты ────────────────────────────────────── */
+.card{background:linear-gradient(160deg,rgba(127,174,139,.07),var(--card));border:1px solid var(--line);
+  border-radius:var(--r);padding:22px;margin-bottom:14px}
+.quote{font-family:"Prata",serif;font-size:18.5px;line-height:1.55;color:var(--ink);
+  border-left:2px solid var(--amber);padding-left:16px;margin:18px 0}
+.quote small{display:block;font-family:"Manrope";font-size:12.5px;color:var(--muted);margin-top:8px}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:20px 0}
+.fact{border:1px solid var(--line);border-radius:16px;padding:13px 14px;background:var(--card)}
+.fact .fl{font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.fact .fv{font-weight:800;font-size:14.5px;line-height:1.4}
+.fact .fv small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.hosts{display:flex;flex-direction:column;gap:9px;margin:6px 0 18px}
+.host{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:16px;padding:13px 15px;background:var(--card);font-size:13.5px;color:var(--muted)}
+.host b{color:var(--ink)}
+.host .he{font-size:20px;line-height:1.3}
+.note{font-size:13px;color:var(--muted);margin:14px 0 20px}
+
+/* ── обратный отсчёт ─────────────────────────────────────── */
+.cd{display:flex;gap:8px;margin:18px 0 4px}
+.cd-cell{flex:1;text-align:center;border:1px solid rgba(232,184,109,.28);border-radius:14px;padding:10px 4px;background:rgba(232,184,109,.05)}
+.cd-cell b{display:block;font-family:"Prata",serif;font-size:24px;color:var(--amber);font-weight:400;font-variant-numeric:tabular-nums}
+.cd-cell span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.cd-passed{color:var(--moss);font-weight:700}
+
+/* ── игра ────────────────────────────────────────────────── */
+.game{border:1px solid rgba(180,140,224,.35);border-radius:26px;padding:22px 18px;margin:26px 0 16px;
+  background:linear-gradient(165deg,rgba(180,140,224,.10),rgba(127,174,139,.05) 55%,rgba(232,184,109,.06));position:relative;overflow:hidden}
+.game::before{content:"✦";position:absolute;top:14px;right:18px;color:rgba(232,184,109,.5);animation:blink 2.4s infinite}
+.game .gk{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amethyst);margin-bottom:10px}
+.game h3{margin-bottom:10px}
+.game .hook{font-size:13.5px;color:var(--muted);margin-bottom:16px}
+.board{position:relative;width:100%;aspect-ratio:300/110;margin-bottom:6px}
+.board svg.thread{position:absolute;inset:0;width:100%;height:100%}
+.slot{position:absolute;width:44px;height:44px;border-radius:50%;transform:translate(-50%,-50%);
+  border:1.5px dashed rgba(234,229,217,.30);display:grid;place-items:center;background:rgba(255,255,255,.02);
+  color:rgba(234,229,217,.3);font-size:13px;transition:border-color .3s}
+.slot.filled{border-style:solid;border-color:rgba(232,184,109,.55);background:rgba(232,184,109,.07);
+  box-shadow:0 0 16px rgba(232,184,109,.28);animation:pop .45s cubic-bezier(.2,1.4,.4,1)}
+.board.complete .slot.filled{box-shadow:0 0 26px rgba(232,184,109,.5)}
+@keyframes pop{0%{transform:translate(-50%,-50%) scale(.4)}100%{transform:translate(-50%,-50%) scale(1)}}
+.steps{display:flex;gap:8px;margin:4px 0 16px}
+.step{flex:1;text-align:center;font-size:10.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;
+  color:var(--muted);padding-top:8px;border-top:2px solid rgba(234,229,217,.10);transition:.3s}
+.step.active{color:var(--amber);border-color:var(--amber)}
+.step.done{color:var(--moss);border-color:var(--moss)}
+.round-k{font-weight:800;font-size:14px;color:var(--ink)}
+.round-p{font-size:13px;color:var(--muted);margin:3px 0 14px}
+.gems{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.gem-btn{display:flex;flex-direction:column;align-items:center;gap:7px;padding:15px 6px 12px;border-radius:18px;
+  border:1px solid var(--line);background:rgba(11,16,14,.45);transition:transform .2s,border-color .3s,opacity .3s;
+  animation:bob 4.5s ease-in-out infinite;animation-delay:calc(var(--i)*-.9s)}
+.gem-btn:active{transform:scale(.94)}
+.gem-btn svg{filter:drop-shadow(0 6px 16px rgba(0,0,0,.45));filter:drop-shadow(0 6px 18px color-mix(in srgb,var(--glow) 50%,transparent))}
+.gem-btn .g-name{font-weight:800;font-size:12px;line-height:1.25;text-align:center}
+.gem-btn .g-word{font-size:10.5px;color:var(--muted);text-align:center;line-height:1.3}
+.gem-btn.picked{border-color:var(--amber);box-shadow:0 0 18px rgba(232,184,109,.25)}
+.gems.locking .gem-btn:not(.picked){opacity:.35;pointer-events:none}
+.result{opacity:0;transform:translateY(16px);transition:.7s ease}
+.result.in{opacity:1;transform:none}
+.res-badge{font-size:11px;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--amber);margin-bottom:8px}
+.res-name{font-family:"Prata",serif;font-size:22px;margin-bottom:12px}
+.res-lines{list-style:none;margin-bottom:14px}
+.res-lines li{display:flex;gap:10px;font-size:13.5px;color:var(--ink);margin-bottom:9px;line-height:1.55}
+.res-lines i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px;box-shadow:0 0 8px currentColor}
+.res-bridge{font-size:13px;color:var(--muted);margin-bottom:16px}
+.res-links{display:flex;flex-direction:column;gap:9px}
+.restart{margin-top:12px;font-size:13px;color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.game .fineprint{font-size:11px;color:rgba(169,167,149,.75);margin-top:14px}
+.fly{position:fixed;z-index:90;pointer-events:none;filter:drop-shadow(0 8px 20px rgba(232,184,109,.4))}
+.spark{position:fixed;z-index:95;pointer-events:none;font-style:normal;transform:translate(-50%,-50%);text-shadow:0 0 8px currentColor}
+
+/* ── о Юлиане / дела ─────────────────────────────────────── */
+.about-line{display:flex;gap:13px;margin-bottom:15px;font-size:15px;color:var(--muted)}
+.about-line .ae{font-size:21px;line-height:1.4}
+.about-line b{color:var(--ink)}
+.work-emoji{font-size:26px;margin-bottom:10px;display:block}
+.card h3{margin-bottom:8px}
+.card p{font-size:14px;color:var(--muted)}
+
+/* ── футер ───────────────────────────────────────────────── */
+footer{padding:74px 0 130px}
+footer .btn{margin-bottom:11px}
+.foot-links{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;margin:18px 0 26px}
+.fineprint{font-size:11.5px;color:rgba(169,167,149,.7);line-height:1.7}
+
+/* ── липкая запись ───────────────────────────────────────── */
+.sticky{position:fixed;z-index:60;left:50%;bottom:calc(12px + env(safe-area-inset-bottom));
+  transform:translate(-50%,150%);width:min(536px,calc(100% - 22px));
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:9px 9px 9px 17px;border-radius:20px;border:1px solid rgba(232,184,109,.35);
+  background:rgba(16,23,19,.92);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+  box-shadow:0 14px 40px rgba(0,0,0,.5);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.sticky.show{transform:translate(-50%,0)}
+.s-txt{font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-btn{padding:11px 19px;font-size:13.5px;flex:none}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .js .reveal{opacity:1;transform:none}
+}
+:root{--muted:#c0bfae;--line:#e6c28a36;--r:16px}
+body{font-size:16px;overflow-x:clip}
+.land{position:absolute;inset:0 0 auto;height:var(--height,100svh);background:linear-gradient(to bottom,#0b100e44,transparent 36%,#0b100e12 80%,var(--bg)),radial-gradient(ellipse 32% 61% at 50% 56%,#09110ef7 15%,#09110eb3 56%,transparent 100%),url(valley.webp) center bottom/cover no-repeat;pointer-events:none}
+.top{padding:calc(16px + env(safe-area-inset-top)) 5% 16px;background:linear-gradient(#09100ef2,transparent);transition:background .3s}
+.top.scrolled{background:#0b100eef;backdrop-filter:blur(16px);border-bottom:1px solid #e8b86d22}
+.brand,.tg-mini,nav{display:flex;align-items:center;gap:12px}
+.brand{font-size:21px;color:#f6dfb4}
+.mark{width:53px;height:36px;overflow:hidden}
+.mark{clip-path:inset(0 0 7.5% 0)}
+.mark img,h1 img{display:block;width:100%;filter:url(#gold);clip-path:url(#logoContour);mix-blend-mode:screen}
+nav{position:absolute;left:50%;transform:translateX(-50%);gap:34px}
+nav a,.tg-mini{color:var(--ink);font-size:14px;text-decoration:none}
+nav a:hover,.btn-ghost:hover{color:var(--amber)}
+.tg-mini{width:auto;height:42px;padding:0 18px;border-radius:30px;color:#f4d39e;border-color:#e8b86d66;gap:9px}
+.rail{left:3%;height:54vh;top:23vh}
+.rail-line{width:1px;background:#d7b37150}
+.rail-dot{width:10px;height:10px;border:1px solid #c5ac7e;transform:rotate(45deg);left:1.5px;border-radius:0}
+.rail-dot:after{content:'';position:absolute;inset:-12px}
+.rail-dot.on{outline:1px solid #e8b86d77;outline-offset:4px}
+main{padding:0 24px;max-width:620px}
+.hero{text-align:center;align-items:center;padding:80px 0 76px}
+h1{width:clamp(242px,min(37svh,78vw),365px);mix-blend-mode:screen;position:relative}
+.hero .lead{max-width:465px;line-height:1.65;color:#e3e1d5;text-wrap:balance;margin:14px auto 23px;text-shadow:0 1px 5px #000}
+.event-chip{align-self:center;border:none;border-radius:0;padding:4px 0;background:none;color:#f2ce90;font-size:17px;font-family:Georgia,serif;font-weight:400;letter-spacing:.025em;animation:none;margin-bottom:18px}
+.event-chip:before,.event-chip:after,.divider:before,.divider:after,.kicker:after{content:'';width:48px;height:1px;background:linear-gradient(90deg,transparent,#dcb375)}
+.event-chip:after,.divider:after{transform:rotate(180deg)}
+.event-chip:hover{color:white}
+.hero-ctas{width:100%;max-width:338px}
+.btn{font-weight:700;padding:13px 18px;min-height:50px}
+.btn-amber{background:linear-gradient(110deg,#f6d79d,#e7b66f 80%,#edc586);box-shadow:inset 0 1px #ffedc8,0 5px 25px #e8b86d24}
+.btn-ghost{background:#0b100ea6;border-color:#e8c59180}
+.btn:hover,.tg-mini:hover{box-shadow:0 0 24px #e8b86d45}
+.scroll-hint{white-space:nowrap;font-size:12px;bottom:14px;color:#dccfb6;gap:0}
+.scroll-hint span{font-size:17px;color:var(--amber)}
+.crystals{z-index:3}
+.crystal{display:grid;place-items:center;min-width:44px;min-height:44px}
+.crystal svg{width:100%;height:auto;overflow:visible}
+.cr1{right:-13%;top:29%;width:70px;color:#d4b8ff}
+.cr2{left:-12%;top:48%;width:52px;color:#e8dec9}
+.cr3{bottom:18%;right:0;width:46px;color:#bad7b2}
+.divider,.kicker{display:flex;align-items:center;gap:16px;letter-spacing:.18em;padding:0}
+.divider{justify-content:center;color:var(--amber);font-size:18px}
+.divider:before,.divider:after{width:100px}
+.kicker,.game .gk,.res-badge,.fl,.step,.cd-cell span{font-size:12px}
+.kicker:after{transform:rotate(180deg)}
+h2{font-size:clamp(32px,8vw,44px)}
+h2 em{font-size:.68em;font-style:normal;color:var(--amber)}
+.cd{border-block:1px solid var(--line);padding:16px 0;margin:25px 0}
+.cd-cell{background:none;border:0;border-radius:0;padding:0}
+.cd-cell+.cd-cell{border-left:1px solid var(--line)}
+.cd-cell b{font-size:30px;line-height:1.3}
+.quote{border:0;text-align:center;padding:8px;font-style:italic}
+.quote small{font-style:normal;font-family:inherit;font-size:14px}
+.fact .fl,.ae,.he,.work-emoji{color:var(--amber)}
+.host,.card p,.game .hook,.res-bridge,.round-p,.res-lines li,.about-line{font-size:16px}
+.host{border:none;background:none;padding:8px 0}
+.note,.restart,.round-k{font-size:14px}
+.fineprint,.game .fineprint,.gem-btn .g-word{font-size:12px;color:var(--muted)}
+.game{background:radial-gradient(ellipse at 50% 45%,#ad82ee20,transparent 68%),linear-gradient(155deg,#25232d,#121d18);padding:26px 20px}
+.game h3{font-size:25px}
+.game .gk{padding-right:20px}
+.gems{grid-template-columns:repeat(3,minmax(0,1fr))}
+.gem-btn{min-width:0;padding-inline:1px;overflow-wrap:anywhere}
+.card{padding:26px;background:linear-gradient(135deg,#7fae8b13,#e8b86d07)}
+.work-emoji svg,.he svg,.ae svg{width:34px;height:34px;display:block}
+.he svg,.ae svg{width:24px;height:26px}
+footer{text-align:center}
+footer .kicker,.foot-links{justify-content:center}
+footer .kicker:after{display:none}
+@media(max-width:900px){
+nav{display:none}.cr1{right:1%}.cr2{left:0}.cr3{right:3%}
+.hero .lead{max-width:390px}
+}
+@media(max-width:660px){
+.top{padding:calc(10px + env(safe-area-inset-top)) 18px 10px}
+.brand{font-size:17px;gap:6px}.mark{width:42px;height:28px}
+.tg-mini{padding:0 12px;font-size:13px;height:38px}
+.rail{left:6px}.rail-dot{scale:.76}
+main{padding:0 23px}
+.hero{padding:calc(66px + env(safe-area-inset-top)) 0 64px}
+.hero .lead{line-height:1.52;margin:10px 0 16px;max-width:360px}
+h1{width:min(65vw,32svh);min-width:192px}
+.land{background-size:100% 100%,100% 100%,auto 100%;background-position:center,center,40% bottom}
+.cr1,.cr2,.cr3{width:44px;top:calc(50% - 214px);right:-4%}
+.cr2{left:-4%;top:calc(50% - 135px)}.cr2 svg{width:28px}
+.cr3{top:calc(50% - 95px);bottom:auto}.cr3 svg{width:30px}
+.event-chip{margin-bottom:13px;gap:7px;font-size:16px}
+.event-chip:before,.event-chip:after{width:23px}
+.btn{font-size:14px;padding:12px}
+.panel,footer{padding-top:54px}
+.fact{padding:12px 9px}.fact .fl{letter-spacing:.05em}
+.game{padding:22px 12px}.gems{gap:5px}
+.cd-cell span,.step{letter-spacing:.04em}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><filter id="gold" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 .845  0 0 0 0 .59  -.42 -1.22 -.16 1.49 0"/><feComponentTransfer><feFuncA type="table" tableValues="0 0 .11 .22 .32 .42 .5 .583 .667 .75 .833 .917 1"/></feComponentTransfer></filter>
+<clipPath id="logoContour" clipPathUnits="objectBoundingBox">
+  <path transform="scale(.001904761905 .002074688797)" d="M248 18 H257 L264 36 C355 39 414 105 424 184 L440 199 424 210 415 254 454 292 489 313 451 309 473 328 502 338 501 400 469 400 441 429 498 436 481 442 392 444 392 452 276 452 261 479 245 452 143 452 143 443 34 442 34 430 85 425 86 401 44 401 44 333 13 338 22 325 71 304 66 281 87 287 75 235 80 237 78 211 63 199 77 186 C88 104 154 42 239 36 Z"/>
+</clipPath></defs></svg>
+<div class="land" aria-hidden="true"></div>
+
+<canvas id="fireflies" aria-hidden="true"></canvas>
+<div class="fog fog-a" aria-hidden="true"></div>
+<div class="fog fog-b" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div class="rail" aria-hidden="true">
+  <div class="rail-line"><i id="railFill"></i></div>
+  <div id="railDots"></div>
+</div>
+
+<header class="top">
+  <a class="brand" href="#hero"><span class="mark"><img src="logo.webp" alt=""></span>Путь Камня</a><nav><a href="#event">Встреча</a><a href="#about">Обо мне</a><a href="#works">Три тропы</a><a href="#contacts">Контакты</a></nav>
+  <a class="tg-mini" href="https://t.me/put_kamnya" target="_blank" rel="noopener" aria-label="Канал «Путь Камня»">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg> Telegram
+  </a>
+</header>
+
+<main>
+
+  <!-- ═══ ЭКРАН 1 · ЗНАКОМСТВО + АНОНС ═══ -->
+  <section class="hero" id="hero" data-dot="Начало">
+    <div class="crystals" id="crystals" aria-hidden="false">
+      <button class="crystal cr1" aria-label="Аметист — коснись "><svg viewBox="0 0 64 88" aria-hidden="true" stroke="currentColor" stroke-width=".85" stroke-linejoin="round"><defs><linearGradient id="stone1" x2=".8" y2="1"><stop stop-color="currentColor"/><stop offset=".48" stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="#0b100e"/></linearGradient></defs><g transform="rotate(16 32 44)"><path fill="url(#stone1)" d="M32 2 52 26 48 69 32 86 13 67 11 26Z"/><path fill="#fff3" d="M32 2 24 32 11 26Z"/><path fill="#0004" d="M52 26 39 32 37 69 48 69Z"/><path fill="none" d="M32 2 39 32 24 32 23 70 32 86 37 69 23 70 13 67M24 32 32 2"/></g><path fill="#ffdfa1" stroke="none" d="M54 4Q54 15 62 15Q54 15 54 26Q54 15 46 15Q54 15 54 4"/></svg></button>
+      <button class="crystal cr2" aria-label="Горный хрусталь — коснись "><svg viewBox="0 0 64 88" aria-hidden="true" stroke="currentColor" stroke-width=".85" stroke-linejoin="round"><defs><linearGradient id="stone2" x2=".8" y2="1"><stop stop-color="currentColor"/><stop offset=".48" stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="#0b100e"/></linearGradient></defs><g transform="rotate(-18 32 44)"><path fill="url(#stone2)" d="M32 2 52 26 48 69 32 86 13 67 11 26Z"/><path fill="#fff3" d="M32 2 24 32 11 26Z"/><path fill="#0004" d="M52 26 39 32 37 69 48 69Z"/><path fill="none" d="M32 2 39 32 24 32 23 70 32 86 37 69 23 70 13 67M24 32 32 2"/></g><path fill="#ffdfa1" stroke="none" d="M54 4Q54 15 62 15Q54 15 54 26Q54 15 46 15Q54 15 54 4"/></svg></button>
+      <button class="crystal cr3" aria-label="Камень-талисман — коснись "><svg viewBox="0 0 64 88" aria-hidden="true" stroke="currentColor" stroke-width=".85" stroke-linejoin="round"><defs><linearGradient id="stone3" x2=".8" y2="1"><stop stop-color="currentColor"/><stop offset=".48" stop-color="currentColor" stop-opacity=".48"/><stop offset="1" stop-color="#0b100e"/></linearGradient></defs><g transform="rotate(12 32 44)"><path fill="url(#stone3)" d="M32 2 52 26 48 69 32 86 13 67 11 26Z"/><path fill="#fff3" d="M32 2 24 32 11 26Z"/><path fill="#0004" d="M52 26 39 32 37 69 48 69Z"/><path fill="none" d="M32 2 39 32 24 32 23 70 32 86 37 69 23 70 13 67M24 32 32 2"/></g><path fill="#ffdfa1" stroke="none" d="M54 4Q54 15 62 15Q54 15 54 26Q54 15 46 15Q54 15 54 4"/></svg></button>
+    </div>
+
+    <h1 class="reveal"><img src="logo.webp" width="525" style="aspect-ratio:525/482" alt="Путь Камня — мастерская натуральных камней"></h1>
+    <p class="lead reveal" style="--d:.16s">Я — <b>Юлиана</b>, исследователь мира природы и проводник на пути к себе. Знакомлю с энергией камней на мастер-классах и создаю талисманы-помощники.</p>
+
+    <a class="event-chip reveal" style="--d:.22s" href="#event">
+      <span id="chipTxt">✦  26 декабря · Женский круг  ✦</span>
+    </a>
+
+    <div class="hero-ctas reveal" style="--d:.3s">
+      <a class="btn btn-amber" href="https://t.me/put_kamnya" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Канал «Путь Камня»
+      </a>
+      <a class="btn btn-ghost" href="https://t.me/anavolodi" target="_blank" rel="noopener">Написать Юлиане</a>
+    </div>
+
+    <a class="scroll-hint" href="#event">Листай тропу<span>⌄</span></a>
+  </section>
+
+  <div class="divider" aria-hidden="true">✧ ✦ ✧</div>
+
+  <!-- ═══ ЭКРАН 2 · МЕРОПРИЯТИЕ + ИГРА ═══ -->
+  <section class="panel" id="event" data-dot="Круг">
+    <p class="kicker reveal">Ближайшая встреча</p>
+    <h2 class="reveal" style="--d:.06s">Женский круг<br><em>26 декабря</em></h2>
+
+    <p class="note">До дня встречи</p><div class="cd reveal" style="--d:.1s" id="cdWrap" aria-label="Обратный отсчёт до встречи">
+      <div class="cd-cell"><b id="cdD">--</b><span>дней</span></div>
+      <div class="cd-cell"><b id="cdH">--</b><span>часов</span></div>
+      <div class="cd-cell"><b id="cdM">--</b><span>минут</span></div>
+      <div class="cd-cell"><b id="cdS">--</b><span>секунд</span></div>
+    </div>
+
+    <blockquote class="quote reveal" style="--d:.14s">«Будем тепло обниматься, пить чай и помогать друг другу своим целительным теплом»
+      <small>— Юлиана, из анонса в канале</small>
+    </blockquote>
+
+    <div class="facts reveal" style="--d:.18s">
+      <div class="fact"><div class="fl">дата</div><div class="fv">26 декабря<small>суббота</small></div></div>
+      <div class="fact"><div class="fl">длительность</div><div class="fv">2–3 часа<small>тёплого вечера</small></div></div>
+      <!-- TODO: подтвердите адрес и добавьте город -->
+      <div class="fact"><div class="fl">место</div><div class="fv">Мастерская «Путь Камня»<small>ул. Островского, 47</small></div></div>
+      <div class="fact"><div class="fl">участие</div><div class="fv">3 500 ₽<small>с подругой — 3 000 ₽</small></div></div>
+    </div>
+
+    <div class="hosts reveal" style="--d:.22s">
+      <div class="host"><span class="he"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 13 10 5H30L36 13 20 34Z M4 13H36M10 5 14 13 20 34 26 13 30 5M14 13 20 5 26 13"/></svg></span><span><b>Юлиана Володина</b> — мастер по натуральным полудрагоценным камням, хозяйка мастерской «Путь Камня»</span></div>
+      <div class="host"><span class="he"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 34Q-3 17 7 9Q14 4 20 13Q26 4 33 9Q43 17 20 34Z"/></svg></span><span><b>Алёна Лазарева</b> — специалист по развитию личностных навыков, HR-консультант, опыт 10+ лет. Работает мягко, без давления и с заботой о состоянии · <a href="https://t.me/alena_igorev_na" target="_blank" rel="noopener">@alena_igorev_na</a></span></div>
+    </div>
+
+    <p class="note reveal">Точное время сбора и подробности — в анонсе: <a href="https://t.me/put_kamnya/391" target="_blank" rel="noopener">пост 391</a> · <a href="https://t.me/put_kamnya/392" target="_blank" rel="noopener">пост 392</a> </p>
+
+    <!-- ── мини-игра «Собери талисман» ── -->
+    <div class="game reveal" id="game">
+      <p class="gk">мини-практика перед кругом</p>
+      <h3>Какой камень выберет тебя?</h3>
+
+      <div id="stageWrap">
+        <p class="hook">Собери талисман-помощник за <b>три касания</b> — как на мастер-классе, только пока из света. В конце камни сложат послание для твоего Пути </p>
+
+        <div class="board" id="board" aria-hidden="true">
+          <svg class="thread" viewBox="0 0 300 110" preserveAspectRatio="none">
+            <defs><linearGradient id="tg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7fae8b"/><stop offset=".5" stop-color="#e8b86d"/><stop offset="1" stop-color="#b48ce0"/></linearGradient></defs>
+            <path d="M15,78 Q150,-18 285,78" fill="none" stroke="rgba(234,229,217,.25)" stroke-width="1.5" stroke-dasharray="4 6"/>
+            <path id="threadGlow" d="M15,78 Q150,-18 285,78" fill="none" stroke="url(#tg)" stroke-width="2.6" stroke-linecap="round"/>
+          </svg>
+          <div class="slot" style="left:27.5%;top:38.2%"><span>✦</span></div>
+          <div class="slot" style="left:50%;top:27.3%"><span>✦</span></div>
+          <div class="slot" style="left:72.5%;top:38.2%"><span>✦</span></div>
+        </div>
+
+        <div class="steps" id="steps">
+          <div class="step">Опора</div><div class="step">Сердце</div><div class="step">Путь</div>
+        </div>
+
+        <p class="round-k" id="roundK"></p>
+        <p class="round-p" id="roundP"></p>
+        <div class="gems" id="gems"></div>
+        <noscript><p class="hook">Для мини-практики нужен JavaScript Запись — <a href="https://t.me/anavolodi" target="_blank" rel="noopener">в личке</a>.</p></noscript>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <p class="res-badge">твой талисман собран</p>
+        <p class="res-name" id="resName"></p>
+        <ul class="res-lines" id="resLines"></ul>
+        <p class="res-bridge">Это лишь цифровой отблеск. Живое тепло — в круге <b>26 декабря</b>: чай, объятия и поддержка рядом. Возьми своё намерение с собой </p>
+        <div class="res-links">
+          <a class="btn btn-amber btn-block" id="resCta" href="https://t.me/anavolodi" target="_blank" rel="noopener">Занять место в круге</a>
+          <a class="btn btn-ghost btn-block" href="https://t.me/put_kamnya/391" target="_blank" rel="noopener">Читать анонс в канале</a>
+        </div>
+        <button class="restart" id="restartBtn" type="button">↺ собрать другой талисман</button>
+      </div>
+
+      <p class="fineprint">Язык камней — язык символов: талисман подсказывает, решаешь ты </p>
+    </div>
+
+    <a class="btn btn-amber btn-block reveal" href="https://t.me/anavolodi?text=%D0%9F%D1%80%D0%B8%D0%B2%D0%B5%D1%82%2C%20%D0%AE%D0%BB%D0%B8%D0%B0%D0%BD%D0%B0!%20%F0%9F%8C%BF%20%D0%A5%D0%BE%D1%87%D1%83%20%D0%BD%D0%B0%20%D0%B6%D0%B5%D0%BD%D1%81%D0%BA%D0%B8%D0%B9%20%D0%BA%D1%80%D1%83%D0%B3%2026%20%D0%B4%D0%B5%D0%BA%D0%B0%D0%B1%D1%80%D1%8F%20%E2%9C%A8" target="_blank" rel="noopener">Записаться на женский круг </a>
+  </section>
+
+  <div class="divider" aria-hidden="true">✧ ✦ ✧</div>
+
+  <!-- ═══ ЭКРАН 3 · О ЮЛИАНЕ ═══ -->
+  <section class="panel" id="about" data-dot="Проводник">
+    <p class="kicker reveal">кто ведёт</p>
+    <h2 class="reveal" style="--d:.06s">Юлиана</h2>
+    <div class="reveal" style="--d:.1s">
+      <div class="about-line"><span class="ae"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M6 35 27 13M11 30Q3 10 34 5Q33 34 11 30ZM18 23V15M22 19H29"/></svg></span><span><b>Исследователь мира природы</b> — и проводник в пути познания себя.</span></div>
+      <div class="about-line"><span class="ae"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 2Q21 19 36 20Q21 21 20 38Q19 21 4 20Q19 19 20 2ZM32 3V11M28 7H36"/></svg></span><span><b>Провожу энергии камней и минералов к людям</b> через мастер-классы: рассказываю про каждый минерал и помогаю собрать то, что откликается.</span></div>
+      <div class="about-line"><span class="ae"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M19 3 9 14 12 30 20 37 28 30 31 14ZM9 14 20 18 31 14M20 18V37M19 3 20 18"/></svg></span><span><b>Создаю талисманы-помощники</b> в жизненном Пути — чтобы рядом всегда был камень «про тебя».</span></div>
+    </div>
+    <div class="card reveal" style="--d:.16s">
+      <span class="work-emoji"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M1 32 12 16 16 21 25 6 39 32ZM19 16 24 19 28 15 32 19M5 36H35"/></svg></span>
+      <h3>Мастерская «Путь Камня»</h3>
+      <p>Зелёное уютное пространство, «что пробудилось вместе с его хозяйкой». Официальный день рождения — 6 декабря 2026. Здесь проходят круги, девичники и мастер-классы. А ещё тут живут попугаи </p>
+    </div>
+  </section>
+
+  <div class="divider" aria-hidden="true">✧ ✦ ✧</div>
+
+  <!-- ═══ ЭКРАН 4 · ЧТО Я СОЗДАЮ ═══ -->
+  <section class="panel" id="works" data-dot="Дела">
+    <p class="kicker reveal">что я создаю</p>
+    <h2 class="reveal" style="--d:.06s">Три тропы</h2>
+    <div class="card reveal" style="--d:.1s"><span class="work-emoji"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M4 30A16 16 0 1 1 36 30M10 30A10 10 0 1 1 30 30M1 30H39M11 35H29"/></svg></span><h3>Мастер-классы и девичники</h3><p>Вечера в мастерской: знакомство с минералами, практика и сборка браслета-амулета, в который «запечатывается» твоё состояние личной фразой.</p></div>
+    <div class="card reveal" style="--d:.14s"><span class="work-emoji"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 2V11M15 5 20 11 25 5M20 11 9 23 20 37 31 23ZM9 23H31M20 11V37"/></svg></span><h3>Талисманы-помощники</h3><p>Шерстяная нить — сама по себе знаковая — и бусина минерала, что сопровождает в трансформации. В личном мешочке, с ручной подписью о свойствах каждого камушка </p></div>
+    <div class="card reveal" style="--d:.18s"><span class="work-emoji"><svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M20 3A17 17 0 1 0 37 20Q19 29 20 3ZM30 3V15M24 9H36"/></svg></span><h3>Женские круги</h3><p>Вместе с Алёной Лазаревой: чай, тёплый круг и поддержка — чтобы вспомнить свою частоту и унести её с собой.</p></div>
+  </section>
+
+  <div class="divider" aria-hidden="true">✧ ✦ ✧</div>
+
+  <!-- ═══ ЭКРАН 5 · СВЯЗЬ ═══ -->
+  <footer id="contacts" data-dot="Связь">
+    <p class="kicker reveal">связь</p>
+    <h2 class="reveal" style="--d:.06s">Связаться со мной</h2>
+    <p class="lead reveal" style="--d:.1s" style2="">Канал — о камнях, мастерской и встречах.<br>Личка — записаться и спросить.</p>
+    <div class="reveal" style="--d:.16s;margin-top:22px">
+      <a class="btn btn-amber btn-block" href="https://t.me/put_kamnya" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+        Подписаться на «Путь Камня»
+      </a>
+      <a class="btn btn-ghost btn-block" href="https://t.me/anavolodi" target="_blank" rel="noopener">Личные сообщения · @anavolodi</a>
+    </div>
+    <div class="foot-links reveal" style="--d:.2s">
+      <a href="#event">Круг 26.12</a><a href="#about">Юлиана</a><a href="#works">Тропы</a>
+      <a href="https://t.me/put_kamnya/392" target="_blank" rel="noopener">Анонс</a>
+    </div>
+    <p class="fineprint reveal" style="--d:.24s">Сайт-визитка мастерской «Путь Камня» · сделано с теплом <br>Символика камней — язык образов и традиций, а не медицинские рекомендации.</p>
+  </footer>
+
+</main>
+
+<div class="sticky" id="stickyBar">
+  <span class="s-txt">Женский круг · 26.12</span>
+  <a class="btn btn-amber s-btn" id="stickyBtn" href="https://t.me/anavolodi" target="_blank" rel="noopener">Записаться</a>
+</div>
+
+<div id="fx" aria-hidden="true"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ══════════ НАСТРОЙКИ — редактируйте здесь ══════════
+   TODO: укажите точное время начала встречи (час, минута),
+   сейчас отсчёт идёт до начала дня 26.12.2026.        */
+const EVENT = { date: new Date(2026, 11, 26, 0, 0, 0) };
+const LINKS = {
+  channel: 'https://t.me/put_kamnya',
+  dm:      'https://t.me/anavolodi',   // если бронь ведёт Алёна — замените на https://t.me/alena_igorev_na
+  post:    'https://t.me/put_kamnya/391'
+};
+const DM_DEFAULT = LINKS.dm + '?text=' + encodeURIComponent('Привет, Юлиана! 🌿 Хочу на женский круг 26 декабря ✨');
+document.getElementById('stickyBtn').href = DM_DEFAULT;
+
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const fx = document.getElementById('fx');
+const vib = p => { try{ navigator.vibrate && navigator.vibrate(p); }catch(e){} };
+const $ = id => document.getElementById(id);
+
+/* ══════════ светлячки на канвасе ══════════ */
+const cv = $('fireflies'), cx = cv.getContext('2d');
+let W, H, parts = [], sprites = {}, running = true;
+const pointer = { x:-999, y:-999, t:-9999 };
+function makeSprite(rgb){
+  const c = document.createElement('canvas'); c.width = c.height = 64;
+  const g = c.getContext('2d'), gr = g.createRadialGradient(32,32,0,32,32,32);
+  gr.addColorStop(0,'rgba('+rgb+',1)'); gr.addColorStop(.3,'rgba('+rgb+',.45)'); gr.addColorStop(1,'rgba('+rgb+',0)');
+  g.fillStyle = gr; g.fillRect(0,0,64,64); return c;
+}
+sprites = { a:makeSprite('255,214,140'), m:makeSprite('150,205,165'), v:makeSprite('196,160,235') };
+function resize(){
+  const dpr = Math.min(devicePixelRatio||1, 1.75);
+  W = innerWidth; H = innerHeight;
+  cv.width = W*dpr; cv.height = H*dpr; cx.setTransform(dpr,0,0,dpr,0,0);
+  const n = Math.max(26, Math.min(64, Math.round(W*H/22000)));
+  parts = Array.from({length:n}, () => ({
+    x:Math.random()*W, y:Math.random()*H,
+    r:5+Math.random()*11, a:.25+Math.random()*.5,
+    ph:Math.random()*Math.PI*2, tw:.5+Math.random()*1.4,
+    bx:(Math.random()-.5)*.12, by:-(.04+Math.random()*.12),
+    vx:0, vy:0, s:['a','a','m','v'][Math.floor(Math.random()*4)]
+  }));
+  if(RM) draw(0);
+}
+function draw(t){
+  cx.clearRect(0,0,W,H);
+  cx.globalCompositeOperation = 'lighter';
+  const pActive = performance.now()-pointer.t < 2000;
+  for(const p of parts){
+    if(!RM){
+      if(pActive){
+        const dx = pointer.x-p.x, dy = pointer.y-p.y, d = Math.hypot(dx,dy);
+        if(d < 170 && d > 4){ p.vx += dx/d*.018; p.vy += dy/d*.018; }
+      }
+      p.vx *= .97; p.vy *= .97;
+      p.x += p.bx + p.vx + Math.sin(t*.0005+p.ph)*.09;
+      p.y += p.by + p.vy;
+      if(p.y < -24) p.y = H+22; if(p.y > H+24) p.y = -22;
+      if(p.x < -24) p.x = W+22; if(p.x > W+24) p.x = -22;
+    }
+    cx.globalAlpha = p.a*(.5+.5*Math.sin(t*.001*p.tw+p.ph));
+    cx.drawImage(sprites[p.s], p.x-p.r, p.y-p.r, p.r*2, p.r*2);
+  }
+  cx.globalAlpha = 1;
+}
+function loop(t){ if(running && !RM) draw(t); requestAnimationFrame(loop); }
+resize(); requestAnimationFrame(loop);
+addEventListener('resize', resize);
+document.addEventListener('visibilitychange', () => { running = !document.hidden; });
+addEventListener('pointermove', e => { pointer.x=e.clientX; pointer.y=e.clientY; pointer.t=performance.now(); }, {passive:true});
+addEventListener('pointerdown', e => { pointer.x=e.clientX; pointer.y=e.clientY; pointer.t=performance.now(); }, {passive:true});
+
+/* ══════════ искры ══════════ */
+function burst(x, y, opts){
+  if(RM) return;
+  const o = Object.assign({count:16, spread:70, colors:['#e8b86d','#b48ce0','#7fae8b']}, opts||{});
+  for(let i=0;i<o.count;i++){
+    const s = document.createElement('i');
+    s.className = 'spark'; s.textContent = Math.random()<.6 ? '✦' : '·';
+    s.style.left = x+'px'; s.style.top = y+'px';
+    s.style.color = o.colors[i%o.colors.length];
+    s.style.fontSize = (8+Math.random()*10)+'px';
+    fx.appendChild(s);
+    const a = Math.random()*Math.PI*2, d = o.spread*(.4+Math.random()*.9);
+    s.animate([
+      {transform:'translate(-50%,-50%) scale(1)', opacity:1},
+      {transform:'translate(calc(-50% + '+(Math.cos(a)*d)+'px), calc(-50% + '+(Math.sin(a)*d)+'px)) scale(.15)', opacity:0}
+    ], {duration:600+Math.random()*500, easing:'cubic-bezier(.16,.84,.44,1)'}).onfinish = () => s.remove();
+  }
+}
+
+/* кристаллы героя: отклик на касание + лёгкий параллакс-наклон */
+document.querySelectorAll('.crystal').forEach(c => {
+  c.addEventListener('click', () => {
+    const r = c.getBoundingClientRect();
+    burst(r.left+r.width/2, r.top+r.height/2, {count:14, spread:56}); vib(12);
+  });
+});
+const hero = $('hero'), crystals = $('crystals');
+if(!RM){
+  hero.addEventListener('pointermove', e => {
+    const r = hero.getBoundingClientRect();
+    const px = (e.clientX-r.left)/r.width-.5, py = (e.clientY-r.top)/r.height-.5;
+    crystals.style.transform = 'rotateY('+(px*7)+'deg) rotateX('+(-py*7)+'deg)';
+  }, {passive:true});
+  hero.addEventListener('pointerleave', () => { crystals.style.transform=''; });
+}
+
+/* ══════════ появление блоков ══════════ */
+const io = new IntersectionObserver(es => es.forEach(e => {
+  if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+}), {threshold:.12, rootMargin:'0px 0px -6% 0px'});
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+/* ══════════ тропа-прогресс + туман ══════════ */
+new ResizeObserver(()=>document.documentElement.style.setProperty('--height',hero.offsetHeight+'px')).observe(hero);
+const railFill = $('railFill'), railDots = $('railDots');
+const railSecs = Array.from(document.querySelectorAll('[data-dot]'));
+railSecs.forEach(sec => {
+  const d = document.createElement('button');
+  d.className = 'rail-dot'; d.title = sec.dataset.dot;
+  d.setAttribute('aria-label', 'Перейти: '+sec.dataset.dot);
+  d.addEventListener('click', () => sec.scrollIntoView({behavior:RM?'auto':'smooth'}));
+  railDots.appendChild(d);
+});
+const rail = document.querySelector('.rail');
+function layoutRail(){
+  const dh = document.documentElement.scrollHeight, rh = rail.clientHeight;
+  railSecs.forEach((sec,i) => {
+    railDots.children[i].style.top = Math.min(rh-14, (sec.offsetTop+90)/dh*rh)+'px';
+  });
+}
+const fogA = document.querySelector('.fog-a'), fogB = document.querySelector('.fog-b');
+function onScroll(){
+  document.querySelector('.top').classList.toggle('scrolled',scrollY>35);
+  const dh = document.documentElement.scrollHeight-innerHeight;
+  const p = dh>0 ? Math.min(1, Math.max(0, scrollY/dh)) : 0;
+  railFill.style.transform = 'scaleY('+p+')';
+  if(!RM){
+    fogA.style.transform = 'translateY('+(scrollY*-.045)+'px)';
+    fogB.style.transform = 'translateY('+(scrollY*-.085)+'px)';
+  }
+  const mid = scrollY+innerHeight*.45;
+  railSecs.forEach((sec,i) => railDots.children[i].classList.toggle('on', mid >= sec.offsetTop));
+}
+let tick = false;
+addEventListener('scroll', () => {
+  if(!tick){ requestAnimationFrame(() => { onScroll(); tick=false; }); tick=true; }
+}, {passive:true});
+addEventListener('resize', layoutRail);
+addEventListener('load', () => { layoutRail(); onScroll(); });
+layoutRail(); onScroll();
+
+/* ══════════ обратный отсчёт ══════════ */
+const pad = n => String(n).padStart(2,'0');
+const cdTimer = setInterval(cdTick, 1000);
+function cdTick(){
+  const diff = EVENT.date - Date.now();
+  if(diff <= 0){
+    clearInterval(cdTimer); $('cdWrap').previousElementSibling.hidden=true;
+    $('cdWrap').innerHTML = '<span class="cd-passed">Подробности встречи — в канале</span>';
+    $('chipTxt').textContent = 'новые встречи — в канале';
+    document.querySelector('.event-chip').href=LINKS.channel; const sb = $('stickyBtn'); sb.textContent = 'Канал'; sb.href = LINKS.channel;
+    return;
+  }
+  $('cdD').textContent = Math.floor(diff/864e5);
+  $('cdH').textContent = pad(Math.floor(diff/36e5)%24);
+  $('cdM').textContent = pad(Math.floor(diff/6e4)%60);
+  $('cdS').textContent = pad(Math.floor(diff/1e3)%60);
+}
+cdTick();
+
+/* ══════════ липкая кнопка записи ══════════ */
+const vis = {hero:false, event:false, contacts:false};
+const io2 = new IntersectionObserver(es => {
+  es.forEach(e => vis[e.target.id] = e.isIntersecting);
+  $('stickyBar').classList.toggle('show', !vis.hero && !vis.event && !vis.contacts);
+}, {threshold:.1});
+['hero','event','contacts'].forEach(id => io2.observe($(id)));
+
+/* ══════════ МИНИ-ИГРА «Собери талисман» ══════════ */
+let gid = 0;
+function gemSVG(st, px){
+  const id = 'gg'+(++gid);
+  return '<svg width="'+px+'" height="'+px+'" viewBox="0 0 100 100" aria-hidden="true">'
+    + '<defs><linearGradient id="'+id+'" x1="0" y1="0" x2="1" y2="1">'
+    + '<stop offset="0" stop-color="'+st.colors[2]+'"/><stop offset=".5" stop-color="'+st.colors[0]+'"/><stop offset="1" stop-color="'+st.colors[1]+'"/>'
+    + '</linearGradient></defs>'
+    + '<polygon points="50,5 83,26 89,62 50,95 11,62 17,26" fill="url(#'+id+')"/>'
+    + '<polygon points="50,5 83,26 50,42 17,26" fill="#fff" opacity=".22"/>'
+    + '<polygon points="17,26 50,42 11,62" fill="#fff" opacity=".08"/>'
+    + '<polygon points="83,26 89,62 50,42" fill="#000" opacity=".18"/>'
+    + '<polygon points="11,62 50,95 50,42" fill="#000" opacity=".10"/>'
+    + '<polygon points="89,62 50,95 50,42" fill="#000" opacity=".26"/>'
+    + '<circle cx="38" cy="22" r="3" fill="#fff" opacity=".85"/></svg>';
+}
+const ROUNDS = [
+  { title:'Камень опоры', prompt:'Что поддержит тебя сейчас? Выбери сердцем, не головой.',
+    stones:[
+      {id:'obsidian', name:'Обсидиан', word:'защита границ', colors:['#3a4150','#171a21','#8b97ad'], line:'Обсидиан встаёт на страже границ — можно говорить «нет» без вины.'},
+      {id:'garnet',   name:'Гранат',   word:'внутренний огонь', colors:['#c0455a','#6e1f2e','#ff8fa0'], line:'Гранат разжигает внутренний огонь — на шаг, который давно откладывался.'},
+      {id:'tiger',    name:'Тигровый глаз', word:'уверенность', colors:['#d99a4e','#7a4b1f','#ffd58a'], line:'Тигровый глаз даёт спокойную уверенность: видеть путь и не спешить.'}
+    ]},
+  { title:'Камень сердца', prompt:'Чего твоему сердцу не хватает этой зимой?',
+    stones:[
+      {id:'rose',     name:'Розовый кварц', word:'нежность к себе', colors:['#f2b8c6','#c97d92','#ffe3ea'], line:'Розовый кварц напоминает о нежности к себе — начни с доброго слова.'},
+      {id:'amethyst', name:'Аметист', word:'тишина ума', colors:['#b48ce0','#6d4a9e','#e2ccff'], line:'Аметист приглушает шум мыслей — интуиция звучит громче шума.'},
+      {id:'moon',     name:'Лунный камень', word:'свой ритм', colors:['#cfd8e6','#8fa3c0','#ffffff'], line:'Лунный камень шепчет: у всего есть свой прилив — ты в своём времени.'}
+    ]},
+  { title:'Камень пути', prompt:'Куда зовёт твой Путь в новом году?',
+    stones:[
+      {id:'quartz',   name:'Горный хрусталь', word:'ясность', colors:['#e8eef2','#aab8c2','#ffffff'], line:'Горный хрусталь проясняет намерение — сформулируй его одной фразой.'},
+      {id:'citrine',  name:'Цитрин', word:'радость', colors:['#f0c27b','#c07f2e','#ffe9b8'], line:'Цитрин добавляет солнца: радость — часть плана, а не награда «потом».'},
+      {id:'labrador', name:'Лабрадор', word:'магия перемен', colors:['#5f7f96','#2f4858','#9fe0d8'], line:'Лабрадор подмигивает: перемены уже начались — доверься вспышкам.'}
+    ]}
+];
+const NAMES = { quartz:'Ясный Путь', citrine:'Солнечная Тропа', labrador:'Живые Перемены' };
+
+const G = { round:0, picks:[], locked:false, done:false };
+const slots = Array.from(document.querySelectorAll('.slot'));
+const steps = Array.from(document.querySelectorAll('.step'));
+const gemsEl = $('gems'), board = $('board'), threadGlow = $('threadGlow');
+const stageWrap = $('stageWrap'), result = $('result');
+const TL = threadGlow.getTotalLength();
+threadGlow.style.strokeDasharray = TL;
+threadGlow.style.strokeDashoffset = TL;
+
+function renderRound(){
+  const r = ROUNDS[G.round];
+  $('roundK').textContent = 'Шаг '+(G.round+1)+' из 3 · '+r.title;
+  $('roundP').textContent = r.prompt;
+  steps.forEach((s,i) => {
+    s.classList.toggle('done', i < G.round);
+    s.classList.toggle('active', i === G.round);
+  });
+  gemsEl.classList.remove('locking');
+  gemsEl.innerHTML = '';
+  r.stones.forEach((st,i) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'gem-btn';
+    b.style.setProperty('--i', i);
+    b.style.setProperty('--glow', st.colors[0]);
+    b.innerHTML = gemSVG(st,54) + '<span class="g-name">'+st.name+'</span><span class="g-word">'+st.word+'</span>';
+    b.addEventListener('click', () => pick(st,b));
+    gemsEl.appendChild(b);
+  });
+}
+function flyGem(btn, slot, st, done){
+  const g = btn.querySelector('svg'), r = g.getBoundingClientRect(), t = slot.getBoundingClientRect();
+  const clone = document.createElement('div');
+  clone.className = 'fly';
+  clone.innerHTML = gemSVG(st, r.width);
+  clone.style.left = r.left+'px'; clone.style.top = r.top+'px'; clone.style.width = r.width+'px';
+  fx.appendChild(clone);
+  const dx = t.left+t.width/2-(r.left+r.width/2), dy = t.top+t.height/2-(r.top+r.height/2);
+  const sc = Math.max(.4, (t.width*.8)/r.width);
+  clone.animate([
+    {transform:'translate(0,0) scale(1)', opacity:1},
+    {transform:'translate('+(dx*.5)+'px,'+(dy*.5-30)+'px) scale('+((1+sc)/2)+')', opacity:1, offset:.55},
+    {transform:'translate('+dx+'px,'+dy+'px) scale('+sc+')', opacity:.95}
+  ], {duration:680, easing:'cubic-bezier(.3,.7,.2,1)'}).onfinish = () => { clone.remove(); done(); };
+}
+function pick(st, btn){
+  if(G.locked || G.done) return;
+  G.locked = true;
+  btn.classList.add('picked');
+  gemsEl.classList.add('locking');
+  vib(12);
+  const rc = btn.getBoundingClientRect();
+  burst(rc.left+rc.width/2, rc.top+42, {count:10, spread:44});
+  const slot = slots[G.round];
+  const finish = () => {
+    slot.innerHTML = gemSVG(st,34);
+    slot.classList.add('filled');
+    G.picks.push(st);
+    const sr = slot.getBoundingClientRect();
+    burst(sr.left+sr.width/2, sr.top+sr.height/2, {count:8, spread:30});
+    if(G.round < 2){
+      setTimeout(() => { G.round++; renderRound(); G.locked = false; }, 380);
+    } else {
+      G.done = true;
+      steps.forEach(s => { s.classList.add('done'); s.classList.remove('active'); });
+      setTimeout(finale, 480);
+    }
+  };
+  if(RM) finish(); else flyGem(btn, slot, st, finish);
+}
+function finale(){
+  if(RM){ threadGlow.style.strokeDashoffset = 0; }
+  else threadGlow.animate([{strokeDashoffset:TL},{strokeDashoffset:0}], {duration:900, easing:'ease-out', fill:'forwards'});
+  board.classList.add('complete');
+  vib([15,40,25]);
+  const br = board.getBoundingClientRect();
+  setTimeout(() => burst(br.left+br.width/2, br.top+br.height/2, {count:30, spread:110}), 480);
+  const name = NAMES[G.picks[2].id];
+  $('resName').textContent = 'Талисман «'+name+'»';
+  $('resLines').innerHTML = G.picks.map(p =>
+    '<li><i style="background:'+p.colors[0]+';color:'+p.colors[0]+'"></i><span>'+p.line+'</span></li>').join('');
+  $('resCta').href = LINKS.dm + '?text=' + encodeURIComponent('Привет, Юлиана! 🌿 Я с сайта: собрала талисман «'+name+'» — хочу на женский круг 26 декабря ✨');
+  setTimeout(() => {
+    stageWrap.hidden = true;
+    result.hidden = false;
+    requestAnimationFrame(() => result.classList.add('in'));
+    result.scrollIntoView({behavior:RM?'auto':'smooth', block:'nearest'});
+  }, RM ? 0 : 950);
+}
+$('restartBtn').addEventListener('click', () => {
+  G.round = 0; G.picks = []; G.locked = false; G.done = false;
+  slots.forEach(s => { s.classList.remove('filled'); s.innerHTML = '<span>✦</span>'; });
+  threadGlow.getAnimations().forEach(a => a.cancel());
+  threadGlow.style.strokeDashoffset = TL;
+  board.classList.remove('complete');
+  result.classList.remove('in'); result.hidden = true;
+  stageWrap.hidden = false;
+  renderRound(); vib(8);
+});
+renderRound();
+
+})();
+</script>
+</body>
+</html>
